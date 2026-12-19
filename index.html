@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML5 API: History, Canvas, Web Workers</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>HTML5 API - практическая работа</h1>
+    <div class="nav">
+      <button id="btn-back" type="button" title="Назад">&larr;</button>
+      <button id="btn-forward" type="button" title="Вперёд">&rarr;</button>
+      <nav>
+        <a href="#/" data-page="home">Главная</a>
+        <a href="#/canvas" data-page="canvas">Canvas</a>
+        <a href="#/worker" data-page="worker">Web Worker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="page-home">
+      <h2>Главная</h2>
+      <p>
+        Demo трёх возможностей HTML5: навигация через <b>History API</b>
+        (кнопки «Назад/Вперёд» и ссылки выше), <b>интерактивная графика и
+        анимация на Canvas</b>, <b>тяжёлые вычисления в Web Worker</b>.
+      </p>
+      <p>
+        Откройте вкладку <b>Canvas</b>, чтобы порисовать и запустить анимацию,
+        или <b>Web Worker</b>, чтобы посчитать простые числа в фоне.
+      </p>
+    </section>
+
+    <section id="page-canvas" hidden>
+      <h2>Canvas: графика и анимация</h2>
+
+      <h3>Рисование</h3>
+      <div class="toolbar">
+        <label>Цвет <input type="color" id="draw-color" value="#1f9428"></label>
+        <label>Толщина <input type="range" id="draw-size" min="1" max="20" value="4"></label>
+        <button id="btn-clear-draw" type="button">Очистить</button>
+        <span class="hint">Рисуйте мышью (или пальцем) на холсте.</span>
+      </div>
+      <canvas id="canvas-draw" width="760" height="360"></canvas>
+
+      <h3>Анимация (requestAnimationFrame)</h3>
+      <div class="toolbar">
+        <button id="btn-anim-toggle" type="button">Запустить анимацию</button>
+        <label>Шаров <input type="number" id="ball-count" min="1" max="60" value="12"></label>
+        <span class="hint">Шары отрисовываются в отдельном rAF-цикле.</span>
+      </div>
+      <canvas id="canvas-anim" width="760" height="300"></canvas>
+    </section>
+
+    <section id="page-worker" hidden>
+      <h2>Web Worker: фоновые вычисления</h2>
+      <p>Введите число N - воркер найдёт количество простых чисел до N.</p>
+      <div class="toolbar">
+        <label>N <input type="number" id="worker-n" min="1" max="20000000" value="1000000" step="1"></label>
+        <button id="btn-compute" type="button">Посчитать</button>
+      </div>
+      <div id="worker-result" class="result">Результатов ещё нет.</div>
+    </section>
+  </main>
+
+  <div id="toast" hidden></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/worker-page.js"></script>
+</body>
+</html>

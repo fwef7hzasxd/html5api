@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f4f6f4;
+  color: #23281f;
+  line-height: 1.5;
+}
+
+header {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 16px 24px;
+}
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  color: #177a20;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #e6f4e6;
+  color: #177a20;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.nav button:hover {
+  background: #1f9428;
+  color: #fff;
+}
+
+.nav nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 12px;
+}
+
+.nav nav a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+}
+
+.nav nav a:hover {
+  background: #e6f4e6;
+  color: #177a20;
+}
+
+.nav nav a.active {
+  background: #1f9428;
+  color: #fff;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+h3 {
+  margin: 24px 0 8px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.toolbar input[type='number'] {
+  width: 110px;
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.toolbar button,
+.toolbar input[type='button'] {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #1f9428;
+  color: #fff;
+  font-weight: 600;
+}
+
+.toolbar button:hover {
+  background: #177a20;
+}
+
+.toolbar button:disabled {
+  opacity: 0.6;
+}
+
+.hint {
+  color: #777;
+  font-size: 13px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  touch-action: none;
+}
+
+#canvas-draw {
+  cursor: crosshair;
+}
+
+.result {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  font-weight: 600;
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #1f9428;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s;
+}
+
+#toast.error {
+  background: #c0392b;
+}
